@@ -1,0 +1,29 @@
+# Build artifacts
+build/
+dependencies.lock
+managed_components/
+
+# Local SDK configuration (contains Wi-Fi / API keys)
+sdkconfig
+sdkconfig.old
+sdkconfig.old.*
+
+# IDE / editor
+.vscode/
+.idea/
+.cursor/
+
+# Secrets / env (never commit)
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp

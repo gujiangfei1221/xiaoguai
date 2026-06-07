@@ -1,0 +1,84 @@
+menu "XiaoguAI Configuration"
+
+    menu "Wi-Fi Settings"
+        config XIAOGUIAI_WIFI_SSID
+            string "Wi-Fi SSID"
+            default ""
+            help
+                Wi-Fi network name. Leave empty to use SmartConfig provisioning.
+
+        config XIAOGUIAI_WIFI_PASSWORD
+            string "Wi-Fi Password"
+            default ""
+            help
+                Wi-Fi password.
+    endmenu
+
+    menu "Doubao API Settings"
+        config XIAOGUIAI_VOLC_APP_ID
+            string "Volcengine App ID"
+            default ""
+
+        config XIAOGUIAI_VOLC_TOKEN
+            string "Volcengine Token"
+            default ""
+
+        config XIAOGUIAI_DOUBAO_API_KEY
+            string "Doubao API Key"
+            default ""
+
+        config XIAOGUIAI_DOUBAO_ENDPOINT_ID
+            string "Doubao Endpoint ID"
+            default ""
+
+        config XIAOGUIAI_TTS_VOICE_TYPE
+            string "TTS Voice Type (speaker)"
+            default "saturn_zh_female_keainvsheng_tob"
+            help
+                Volcengine TTS v3 speaker id for seed-tts-2.0.
+
+        config XIAOGUIAI_TTS_RESOURCE_ID
+            string "TTS Resource ID"
+            default "seed-tts-2.0"
+            help
+                Volcengine TTS resource id. Use seed-tts-2.0 for 豆包语音合成模型 2.0.
+
+        config XIAOGUIAI_ASR_RESOURCE_ID
+            string "ASR Resource ID"
+            default "volc.seedasr.auc"
+            help
+                Volcengine ASR resource id. Use volc.seedasr.auc for 录音文件识别2.0,
+                or volc.bigasr.auc_turbo for flash recognize API.
+    endmenu
+
+    menu "Audio Settings"
+        config XIAOGUIAI_MAX_RECORD_SEC
+            int "Max Recording Time (seconds)"
+            range 1 30
+            default 10
+
+        config XIAOGUIAI_SPEAKER_VOLUME
+            int "Speaker Volume"
+            range 0 100
+            default 80
+    endmenu
+
+    menu "System Settings"
+        config XIAOGUIAI_CHAT_MAX_TURNS
+            int "Chat History Max Turns"
+            range 1 10
+            default 5
+            help
+                Number of previous user/assistant turns sent to the LLM as context.
+
+        config XIAOGUIAI_LLM_MAX_TOKENS
+            int "LLM Max Tokens"
+            range 50 1500
+            default 700
+
+        config XIAOGUIAI_SYSTEM_PROMPT
+            string "System Prompt"
+            default "你是小顾同学，一个友好的AI助理，可以帮助用户解答任何问题。请用简洁口语化的中文回答。默认200字以内；用户明确要求详细介绍时可适当展开。不要使用emoji或特殊符号。"
+    endmenu
+
+endmenu
